@@ -3,7 +3,15 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useUser } from "@/lib/auth/UserProvider";
-function ExpBar() {
+
+type FooterLink = { name: string; baseUrl: string };
+
+const footerSections: FooterLink[] = [
+    { name: "Privacy", baseUrl: "/privacy" },
+    { name: "Terms", baseUrl: "/terms" },
+    { name: "Status", baseUrl: "/status" },
+    { name: "Contact", baseUrl: "/contact" },
+];function ExpBar() {
     const [filled, setFilled] = useState(false);
 
     useEffect(() => {
@@ -389,13 +397,13 @@ export default function Home() {
                 </div>
 
                 <div className="flex gap-6">
-                    {["Privacy", "Terms", "Status", "Contact"].map((l) => (
+                    {footerSections.map((l) => (
                         <a
-                            key={l}
-                            href="#"
+                            key={l.name}
+                            href={l.baseUrl}
                             className="text-xs text-muted-foreground font-body no-underline transition-colors duration-200 hover:text-foreground"
                         >
-                            {l}
+                            {l.name}
                         </a>
                     ))}
                 </div>

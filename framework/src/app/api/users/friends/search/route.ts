@@ -1,26 +1,8 @@
 import { db } from "@/prisma/db";
 import { NextResponse, NextRequest } from "next/server";
 import { authVerify } from "@/lib/auth/verify";
+import { ConnectionResponse, ConnectionState, dbConnectionStates } from "@/lib/types/friendsTypes";
 
-export enum ConnectionState {
-    NONE = "NONE",
-    OUTGOING_PENDING = "OUTGOING_PENDING",
-    INCOMING_PENDING = "INCOMING_PENDING",
-    CONNECTED = "CONNECTED",
-}
-
-export const dbConnectionStates = {
-    pending: "pending",
-    connected: "connected",
-    rejected: "rejected",
-} as const;
-
-export interface ConnectionResponse {
-    success: boolean;
-    message: string;
-    connectionStatus: ConnectionState;
-    data?: unknown;
-}
 
 export async function POST(req: NextRequest) {
     try {

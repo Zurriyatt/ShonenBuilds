@@ -2,8 +2,7 @@ import { NextResponse, NextRequest } from "next/server";
 import { authVerify } from "@/lib/auth/verify";
 import { db } from "@/prisma/db";
 import { or } from "@prisma/orm-postgres/orm-client";
-import { dbConnectionStates } from "../search/route";
-
+import { dbConnectionStates } from "@/lib/types/friendsTypes";
 export interface GetPendingConnectionsReturnState {
     success: boolean;
     data: null | pendingFriendDataStructure[];

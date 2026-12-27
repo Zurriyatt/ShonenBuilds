@@ -1,7 +1,7 @@
 import { NextResponse, NextRequest } from "next/server";
 import { authVerify } from "@/lib/auth/verify";
 import { db } from "@/prisma/db";
-import { dbConnectionStates } from "../search/route";
+import { dbConnectionStates } from "@/lib/types/friendsTypes";
 export interface RespondConnectionReturnState {
     success: boolean;
     message: string;
@@ -24,7 +24,7 @@ export async function POST(req: NextRequest) {
         const action: "accept" | "reject" | undefined = body?.action;
 
         // 2. Validate Payload -> 400
-        if (!targetUserId || (action !== "accept" && action !== "reject")) {
+        if ( !targetUserId || (action !== "accept" && action !== "reject")) {
             return NextResponse.json<RespondConnectionReturnState>(
                 { success: false, message: "Invalid request payload" },
                 { status: 400 },

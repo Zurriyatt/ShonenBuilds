@@ -1,7 +1,7 @@
 "use client";
 import { UserProvider } from "@/lib/auth/UserProvider";
 import { Navbar } from "@/components/rootLayout/Navbar";
-import { SideBar } from "@/components/Sidebar";
+import { SideBar } from "@/components/rootLayout/Sidebar";
 import { useUser } from "@/lib/auth/UserProvider";
 import { Toaster } from "react-hot-toast";
 

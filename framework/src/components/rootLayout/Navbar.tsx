@@ -77,7 +77,7 @@ export function Navbar({ onMenuClick }: { onMenuClick: () => void }) {
             className="sticky top-0 left-0 right-0 z-40 w-full flex items-center justify-between gap-3 px-4 sm:px-6 lg:px-10 h-14 border-b bg-background/85 backdrop-blur-xl border-border/70"
         >
             {/* ── LEFT — hamburger (mobile/tablet) + logo ── */}
-            <div onClick={onMenuClick} className="flex items-center gap-2 sm:gap-3 min-w-0">
+            <div className="flex items-center gap-2 sm:gap-3 min-w-0">
                 <button
                     onClick={onMenuClick}
                     aria-label="Open menu"
@@ -88,7 +88,7 @@ export function Navbar({ onMenuClick }: { onMenuClick: () => void }) {
                     <span className="block w-5 h-[1.5px] rounded-full bg-foreground/70" />
                 </button>
 
-                <Link href="/" className="flex items-center gap-2.5 min-w-0">
+                <Link href="/" className="flex items-center gap-2.5 min-w-0 mx-2">
                     <LogoMark size={30} />
                     <span className="font-display font-bold text-[15px] tracking-[-0.03em] text-foreground leading-none truncate">
                         Shonen

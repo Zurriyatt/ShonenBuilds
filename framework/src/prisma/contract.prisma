@@ -1,30 +1,32 @@
 // use prisma-8
 
 model User {
-  id        String        @id @default(cuid(2))
-  username  String        @unique
-  email     String        @unique
-  name      String
-  password  String
-  avatar    String
-  world     String
-  path      String
-  goal      String
-  why       String
-  sessions  Session[]
-  streak    UserStreak?
-  xp        UserXP?
-  skills    UserSkill[]
-  settings  UserSettings?
-  weeklyProgress WeeklyProgress?
-  pushSubscriptions PushSubscription[]
+  id                 String             @id @default(cuid(2))
+  username           String             @unique
+  email              String             @unique
+  name               String
+  password           String
+  avatar             String
+  world              String
+  path               String
+  goal               String
+  why                String
+  sessions           Session[]
+  streak             UserStreak?
+  xp                 UserXP?
+  skills             UserSkill[]
+  settings           UserSettings?
+  weeklyProgress     WeeklyProgress?
+  pushSubscriptions  PushSubscription[]
+  createdSquad       Squads?            @relation("SquadCreator")
   squadMembership    SquadMembers?
   connectionsAsUserA Connection[]       @relation("UserAConnections")
   connectionsAsUserB Connection[]       @relation("UserBConnections")
+  squadRequests      SquadRequests[]
 
-  createdAt DateTime      @default(now())
-  updatedAt temporal.updatedAt()
-  
+  createdAt          DateTime           @default(now())
+  updatedAt          temporal.updatedAt()
+
   @@map("users")
 }
 
@@ -66,15 +68,15 @@ model UserXP {
 }
 
 model UserStreak {
-  id               String    @id @default(cuid(2))
-  userId           String    @unique
-  currentStreak    Int       @default(0)
-  longestStreak    Int       @default(0)
-  lastCheckInDate  String?
-  lastCheckInAt    DateTime?
-  createdAt        DateTime  @default(now())
-  updatedAt        temporal.updatedAt()
-  user             User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id              String    @id @default(cuid(2))
+  userId          String    @unique
+  currentStreak   Int       @default(0)
+  longestStreak   Int       @default(0)
+  lastCheckInDate String?
+  lastCheckInAt   DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       temporal.updatedAt()
+  user            User      @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([currentStreak])
   @@map("user_streaks")
@@ -82,7 +84,7 @@ model UserStreak {
 
 model UserSkill {
   id         String    @id @default(cuid(2))
-  userId     String     
+  userId     String
   user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
   skillSlug  String
   bestSet    Int       @default(0)
@@ -98,86 +100,104 @@ model UserSkill {
 }
 
 model UserSettings {
-  id         String     @id @default(cuid(2))
-  userId     String     @unique
-  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
-  settings   Json       @default(json`{}`)
-  createdAt  DateTime   @default(now())
-  updatedAt  temporal.updatedAt()
-  
+  id        String   @id @default(cuid(2))
+  userId    String   @unique
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  settings  Json     @default(json`{}`)
+  createdAt DateTime @default(now())
+  updatedAt temporal.updatedAt()
+
   @@map("user_settings")
 }
+
 model WeeklyProgress {
-  id             String   @id @default(cuid(2))
-  userId         String   @unique
-
-  weeklyDate     String   // "2026-10-13" — current week start
-  weekXp         Int      @default(0)
-  power          Int      @default(0)
-
-  lastWeekDate   String?  // "2026-10-06"
-  lastWeekXp     Int      @default(0)   
-  lastPower      Int      @default(0)
-
+  id              String   @id @default(cuid(2))
+  userId          String   @unique
+  weeklyDate      String // "2026-10-13" — current week start
+  weekXp          Int      @default(0)
+  power           Int      @default(0)
+  lastWeekDate    String? // "2026-10-06"
+  lastWeekXp      Int      @default(0)
+  lastPower       Int      @default(0)
   lastEmailedWeek String? // guards duplicate sends
-
-  createdAt      DateTime @default(now())
-  updatedAt      temporal.updatedAt()
-
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt       DateTime @default(now())
+  updatedAt       temporal.updatedAt()
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@map("user_weekly_progress")
 }
 
 model PushSubscription {
-  id        String @id @default(cuid(2))
+  id        String   @id @default(cuid(2))
   userId    String
-  endpoint  String @unique
+  endpoint  String   @unique
   p256dh    String
   auth      String
   userAgent String?
   createdAt DateTime @default(now())
   updatedAt temporal.updatedAt()
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
   @@index([userId])
   @@map("push_subscriptions")
 }
 
 model Squads {
-    id   String @id @default(cuid(2))
-    name String @unique
-    tag  String
-    memebers SquadMembers[]
+  id            String          @id @default(cuid(2))
+  name          String          @unique
+  tag           String
+  members       SquadMembers[]
+  SquadRequests SquadRequests[]
+  created_by    String          @unique
+  creator       User            @relation("SquadCreator", fields: [created_by], references: [id], onDelete: Cascade)
+  created_at    DateTime        @default(now())
 
-    created_by String
-    created_at DateTime @default(now())
+  @@index([tag])
+  @@map("squad")
+
 }
 
 model SquadMembers {
-    id        String @id 
-    squad_id  String 
-    squad     Squads  @relation(fields: [squad_id], references: [id], onDelete: Cascade)
-    user_id   String  @unique
-    user      User    @relation(fields : [user_id], references : [id], onDelete: Cascade)
-    role      String
-    joined_at DateTime @default(now())
+  id        String   @id @default(cuid(2))
+  squad_id  String
+  user_id   String   @unique
+  squad     Squads   @relation(fields: [squad_id], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  role      String
+  joined_at DateTime @default(now())
+
+  @@index([squad_id])
+  @@map("squad_members")
 
 }
+
 model Connection {
   id           String   @id @default(cuid(2))
   userAId      String
   userBId      String
-  requestedBy  String   
+  requestedBy  String
   currentState String   @default("pending")
   userA        User     @relation("UserAConnections", fields: [userAId], references: [id], onDelete: Cascade)
   userB        User     @relation("UserBConnections", fields: [userBId], references: [id], onDelete: Cascade)
-
   createdAt    DateTime @default(now())
   updatedAt    temporal.updatedAt()
 
   @@unique([userAId, userBId])
+  @@index([userBId])
+  @@index([userAId])
   @@map("connections")
-  @@index([userBId]) 
-  @@index([userAId]) 
+}
 
+model SquadRequests {
+  id         String   @id @default(cuid(2))
+  squad_id   String
+  user_id    String
+  user       User     @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  squad      Squads   @relation(fields: [squad_id], references: [id], onDelete: Cascade)
+  created_at DateTime @default(now())
+
+  @@unique([squad_id, user_id])
+  @@index([user_id])
+  @@index([squad_id])
+  @@map("squad_requests")
 }

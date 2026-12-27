@@ -18,9 +18,9 @@ import type {
 } from '@prisma/orm-postgres/contract/types';
 
 export type StorageHash =
-  StorageHashBase<'4702355cbdc52de0d66548cbb2a52ded7efb8a7993452fac510a86eda51f4eb9'>;
+  StorageHashBase<'d1ada0bab83ebf3f84b9807e32bbe5fd73b47c550ed1c10ef23d143f7712ca47'>;
 export type ExecutionHash =
-  ExecutionHashBase<'29c9be2709df9908764eb8f5dd26a1becb042facdd9ccd5d390259d857bcaf4f'>;
+  ExecutionHashBase<'e5c68438f65344ba828bfb43e6a8364c8531f75088bfdaeec41cb07c6b6e4492'>;
 export type ProfileHash =
   ProfileHashBase<'3916f444a8a17ad749191acf9e08dad97d1a327b88c2f1d45d12f240296aa8b2'>;
 
@@ -273,6 +273,12 @@ export type FieldOutputTypes = {
       readonly squad_id: CodecTypes['pg/text@1']['output'];
       readonly user_id: CodecTypes['pg/text@1']['output'];
     };
+    readonly SquadRequests: {
+      readonly created_at: CodecTypes['pg/timestamptz-temporal@1']['output'];
+      readonly id: CodecTypes['pg/text@1']['output'];
+      readonly squad_id: CodecTypes['pg/text@1']['output'];
+      readonly user_id: CodecTypes['pg/text@1']['output'];
+    };
     readonly Squads: {
       readonly created_at: CodecTypes['pg/timestamptz-temporal@1']['output'];
       readonly created_by: CodecTypes['pg/text@1']['output'];
@@ -388,6 +394,12 @@ export type FieldInputTypes = {
       readonly squad_id: CodecTypes['pg/text@1']['input'];
       readonly user_id: CodecTypes['pg/text@1']['input'];
     };
+    readonly SquadRequests: {
+      readonly created_at: CodecTypes['pg/timestamptz-temporal@1']['input'];
+      readonly id: CodecTypes['pg/text@1']['input'];
+      readonly squad_id: CodecTypes['pg/text@1']['input'];
+      readonly user_id: CodecTypes['pg/text@1']['input'];
+    };
     readonly Squads: {
       readonly created_at: CodecTypes['pg/timestamptz-temporal@1']['input'];
       readonly created_by: CodecTypes['pg/text@1']['input'];
@@ -496,19 +508,25 @@ export type StorageColumnTypes = {
       readonly updatedAt: CodecTypes['pg/timestamptz-temporal@1']['output'];
       readonly userId: CodecTypes['pg/text@1']['output'];
     };
-    readonly SquadMembers: {
+    readonly squad: {
+      readonly created_at: CodecTypes['pg/timestamptz-temporal@1']['output'];
+      readonly created_by: CodecTypes['pg/text@1']['output'];
+      readonly id: CodecTypes['pg/text@1']['output'];
+      readonly name: CodecTypes['pg/text@1']['output'];
+      readonly tag: CodecTypes['pg/text@1']['output'];
+    };
+    readonly squad_members: {
       readonly id: CodecTypes['pg/text@1']['output'];
       readonly joined_at: CodecTypes['pg/timestamptz-temporal@1']['output'];
       readonly role: CodecTypes['pg/text@1']['output'];
       readonly squad_id: CodecTypes['pg/text@1']['output'];
       readonly user_id: CodecTypes['pg/text@1']['output'];
     };
-    readonly Squads: {
+    readonly squad_requests: {
       readonly created_at: CodecTypes['pg/timestamptz-temporal@1']['output'];
-      readonly created_by: CodecTypes['pg/text@1']['output'];
       readonly id: CodecTypes['pg/text@1']['output'];
-      readonly name: CodecTypes['pg/text@1']['output'];
-      readonly tag: CodecTypes['pg/text@1']['output'];
+      readonly squad_id: CodecTypes['pg/text@1']['output'];
+      readonly user_id: CodecTypes['pg/text@1']['output'];
     };
     readonly user_settings: {
       readonly createdAt: CodecTypes['pg/timestamptz-temporal@1']['output'];
@@ -611,19 +629,25 @@ export type StorageColumnInputTypes = {
       readonly updatedAt: CodecTypes['pg/timestamptz-temporal@1']['input'];
       readonly userId: CodecTypes['pg/text@1']['input'];
     };
-    readonly SquadMembers: {
+    readonly squad: {
+      readonly created_at: CodecTypes['pg/timestamptz-temporal@1']['input'];
+      readonly created_by: CodecTypes['pg/text@1']['input'];
+      readonly id: CodecTypes['pg/text@1']['input'];
+      readonly name: CodecTypes['pg/text@1']['input'];
+      readonly tag: CodecTypes['pg/text@1']['input'];
+    };
+    readonly squad_members: {
       readonly id: CodecTypes['pg/text@1']['input'];
       readonly joined_at: CodecTypes['pg/timestamptz-temporal@1']['input'];
       readonly role: CodecTypes['pg/text@1']['input'];
       readonly squad_id: CodecTypes['pg/text@1']['input'];
       readonly user_id: CodecTypes['pg/text@1']['input'];
     };
-    readonly Squads: {
+    readonly squad_requests: {
       readonly created_at: CodecTypes['pg/timestamptz-temporal@1']['input'];
-      readonly created_by: CodecTypes['pg/text@1']['input'];
       readonly id: CodecTypes['pg/text@1']['input'];
-      readonly name: CodecTypes['pg/text@1']['input'];
-      readonly tag: CodecTypes['pg/text@1']['input'];
+      readonly squad_id: CodecTypes['pg/text@1']['input'];
+      readonly user_id: CodecTypes['pg/text@1']['input'];
     };
     readonly user_settings: {
       readonly createdAt: CodecTypes['pg/timestamptz-temporal@1']['input'];
@@ -743,14 +767,25 @@ export namespace Models {
     user: public_User;
     readonly [RelationKeys]?: 'squad' | 'user';
   };
+  export type public_SquadRequests = {
+    created_at: CodecTypes['pg/timestamptz-temporal@1']['output'];
+    id: CodecTypes['pg/text@1']['output'];
+    squad_id: CodecTypes['pg/text@1']['output'];
+    user_id: CodecTypes['pg/text@1']['output'];
+    squad: public_Squads;
+    user: public_User;
+    readonly [RelationKeys]?: 'squad' | 'user';
+  };
   export type public_Squads = {
     created_at: CodecTypes['pg/timestamptz-temporal@1']['output'];
     created_by: CodecTypes['pg/text@1']['output'];
     id: CodecTypes['pg/text@1']['output'];
     name: CodecTypes['pg/text@1']['output'];
     tag: CodecTypes['pg/text@1']['output'];
-    memebers: public_SquadMembers[];
-    readonly [RelationKeys]?: 'memebers';
+    SquadRequests: public_SquadRequests[];
+    creator: public_User;
+    members: public_SquadMembers[];
+    readonly [RelationKeys]?: 'SquadRequests' | 'creator' | 'members';
   };
   export type public_User = {
     avatar: CodecTypes['pg/text@1']['output'];
@@ -767,22 +802,26 @@ export namespace Models {
     world: CodecTypes['pg/text@1']['output'];
     connectionsAsUserA: public_Connection[];
     connectionsAsUserB: public_Connection[];
+    createdSquad: public_Squads | null;
     pushSubscriptions: public_PushSubscription[];
     sessions: public_Session[];
     settings: public_UserSettings | null;
     skills: public_UserSkill[];
     squadMembership: public_SquadMembers | null;
+    squadRequests: public_SquadRequests[];
     streak: public_UserStreak | null;
     weeklyProgress: public_WeeklyProgress | null;
     xp: public_UserXP | null;
     readonly [RelationKeys]?:
       | 'connectionsAsUserA'
       | 'connectionsAsUserB'
+      | 'createdSquad'
       | 'pushSubscriptions'
       | 'sessions'
       | 'settings'
       | 'skills'
       | 'squadMembership'
+      | 'squadRequests'
       | 'streak'
       | 'weeklyProgress'
       | 'xp';
@@ -856,6 +895,7 @@ export declare const models: {
     PushSubscription: Models.public_PushSubscription;
     Session: Models.public_Session;
     SquadMembers: Models.public_SquadMembers;
+    SquadRequests: Models.public_SquadRequests;
     Squads: Models.public_Squads;
     User: Models.public_User;
     UserSettings: Models.public_UserSettings;
@@ -1149,7 +1189,69 @@ type ContractBase = Omit<
                 },
               ];
             };
-            readonly SquadMembers: {
+            readonly squad: {
+              columns: {
+                readonly created_at: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-temporal@1';
+                  readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                  readonly many: false;
+                };
+                readonly created_by: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly id: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly name: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly tag: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [
+                { readonly columns: readonly ['name'] },
+                { readonly columns: readonly ['created_by'] },
+              ];
+              indexes: readonly [
+                {
+                  readonly name: 'squad_tag_idx_545159b7';
+                  readonly prefix: 'squad_tag_idx';
+                  readonly columns: readonly ['tag'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'squad';
+                    readonly columns: readonly ['created_by'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'users';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+              ];
+            };
+            readonly squad_members: {
               columns: {
                 readonly id: {
                   readonly dataType: 'pg/text';
@@ -1187,8 +1289,8 @@ type ContractBase = Omit<
               uniques: readonly [{ readonly columns: readonly ['user_id'] }];
               indexes: readonly [
                 {
-                  readonly name: 'SquadMembers_squad_id_idx_7d508d81';
-                  readonly prefix: 'SquadMembers_squad_id_idx';
+                  readonly name: 'squad_members_squad_id_idx_7d508d81';
+                  readonly prefix: 'squad_members_squad_id_idx';
                   readonly columns: readonly ['squad_id'];
                   readonly unique: false;
                 },
@@ -1197,19 +1299,19 @@ type ContractBase = Omit<
                 {
                   readonly source: {
                     readonly namespaceId: 'public' & NamespaceId;
-                    readonly tableName: 'SquadMembers';
+                    readonly tableName: 'squad_members';
                     readonly columns: readonly ['squad_id'];
                   };
                   readonly target: {
                     readonly namespaceId: 'public' & NamespaceId;
-                    readonly tableName: 'Squads';
+                    readonly tableName: 'squad';
                     readonly columns: readonly ['id'];
                   };
                 },
                 {
                   readonly source: {
                     readonly namespaceId: 'public' & NamespaceId;
-                    readonly tableName: 'SquadMembers';
+                    readonly tableName: 'squad_members';
                     readonly columns: readonly ['user_id'];
                   };
                   readonly target: {
@@ -1220,7 +1322,7 @@ type ContractBase = Omit<
                 },
               ];
             };
-            readonly Squads: {
+            readonly squad_requests: {
               columns: {
                 readonly created_at: {
                   readonly dataType: 'pg/timestamptz';
@@ -1229,25 +1331,19 @@ type ContractBase = Omit<
                   readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
                   readonly many: false;
                 };
-                readonly created_by: {
-                  readonly dataType: 'pg/text';
-                  readonly codecId: 'pg/text@1';
-                  readonly nullable: false;
-                  readonly many: false;
-                };
                 readonly id: {
                   readonly dataType: 'pg/text';
                   readonly codecId: 'pg/text@1';
                   readonly nullable: false;
                   readonly many: false;
                 };
-                readonly name: {
+                readonly squad_id: {
                   readonly dataType: 'pg/text';
                   readonly codecId: 'pg/text@1';
                   readonly nullable: false;
                   readonly many: false;
                 };
-                readonly tag: {
+                readonly user_id: {
                   readonly dataType: 'pg/text';
                   readonly codecId: 'pg/text@1';
                   readonly nullable: false;
@@ -1255,9 +1351,47 @@ type ContractBase = Omit<
                 };
               };
               primaryKey: { readonly columns: readonly ['id'] };
-              uniques: readonly [{ readonly columns: readonly ['name'] }];
-              indexes: readonly [];
-              foreignKeys: readonly [];
+              uniques: readonly [{ readonly columns: readonly ['squad_id', 'user_id'] }];
+              indexes: readonly [
+                {
+                  readonly name: 'squad_requests_squad_id_idx_7d508d81';
+                  readonly prefix: 'squad_requests_squad_id_idx';
+                  readonly columns: readonly ['squad_id'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'squad_requests_user_id_idx_6c952402';
+                  readonly prefix: 'squad_requests_user_id_idx';
+                  readonly columns: readonly ['user_id'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'squad_requests';
+                    readonly columns: readonly ['user_id'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'users';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'squad_requests';
+                    readonly columns: readonly ['squad_id'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'squad';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+              ];
             };
             readonly user_settings: {
               columns: {
@@ -1795,11 +1929,6 @@ type ContractBase = Omit<
   readonly target: 'postgres';
   readonly targetFamily: 'sql';
   readonly roots: {
-    readonly SquadMembers: {
-      readonly namespace: 'public' & NamespaceId;
-      readonly model: 'SquadMembers';
-    };
-    readonly Squads: { readonly namespace: 'public' & NamespaceId; readonly model: 'Squads' };
     readonly connections: {
       readonly namespace: 'public' & NamespaceId;
       readonly model: 'Connection';
@@ -1809,6 +1938,15 @@ type ContractBase = Omit<
       readonly model: 'PushSubscription';
     };
     readonly sessions: { readonly namespace: 'public' & NamespaceId; readonly model: 'Session' };
+    readonly squad: { readonly namespace: 'public' & NamespaceId; readonly model: 'Squads' };
+    readonly squad_members: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'SquadMembers';
+    };
+    readonly squad_requests: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'SquadRequests';
+    };
     readonly user_settings: {
       readonly namespace: 'public' & NamespaceId;
       readonly model: 'UserSettings';
@@ -2105,12 +2243,68 @@ type ContractBase = Omit<
               };
             };
             readonly storage: {
-              readonly table: 'SquadMembers';
+              readonly table: 'squad_members';
               readonly namespaceId: 'public';
               readonly fields: {
                 readonly id: { readonly column: 'id' };
                 readonly joined_at: { readonly column: 'joined_at' };
                 readonly role: { readonly column: 'role' };
+                readonly squad_id: { readonly column: 'squad_id' };
+                readonly user_id: { readonly column: 'user_id' };
+              };
+            };
+          };
+          readonly SquadRequests: {
+            readonly fields: {
+              readonly created_at: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-temporal@1';
+                };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly squad_id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly user_id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+            };
+            readonly relations: {
+              readonly squad: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Squads';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['squad_id'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+              readonly user: {
+                readonly to: { readonly namespace: 'public' & NamespaceId; readonly model: 'User' };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['user_id'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'squad_requests';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly created_at: { readonly column: 'created_at' };
+                readonly id: { readonly column: 'id' };
                 readonly squad_id: { readonly column: 'squad_id' };
                 readonly user_id: { readonly column: 'user_id' };
               };
@@ -2143,7 +2337,27 @@ type ContractBase = Omit<
               };
             };
             readonly relations: {
-              readonly memebers: {
+              readonly SquadRequests: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'SquadRequests';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['squad_id'];
+                };
+              };
+              readonly creator: {
+                readonly to: { readonly namespace: 'public' & NamespaceId; readonly model: 'User' };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['created_by'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+              readonly members: {
                 readonly to: {
                   readonly namespace: 'public' & NamespaceId;
                   readonly model: 'SquadMembers';
@@ -2156,7 +2370,7 @@ type ContractBase = Omit<
               };
             };
             readonly storage: {
-              readonly table: 'Squads';
+              readonly table: 'squad';
               readonly namespaceId: 'public';
               readonly fields: {
                 readonly created_at: { readonly column: 'created_at' };
@@ -2247,6 +2461,18 @@ type ContractBase = Omit<
                   readonly targetFields: readonly ['userBId'];
                 };
               };
+              readonly createdSquad: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Squads';
+                };
+                readonly cardinality: '1:1';
+                readonly nullable: true;
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['created_by'];
+                };
+              };
               readonly pushSubscriptions: {
                 readonly to: {
                   readonly namespace: 'public' & NamespaceId;
@@ -2299,6 +2525,17 @@ type ContractBase = Omit<
                 };
                 readonly cardinality: '1:1';
                 readonly nullable: true;
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['user_id'];
+                };
+              };
+              readonly squadRequests: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'SquadRequests';
+                };
+                readonly cardinality: '1:N';
                 readonly on: {
                   readonly localFields: readonly ['id'];
                   readonly targetFields: readonly ['user_id'];
@@ -2745,14 +2982,6 @@ type ContractBase = Omit<
         {
           readonly onCreate: { readonly id: 'cuid2'; readonly kind: 'generator' };
           readonly ref: {
-            readonly entry: 'Squads';
-            readonly field: 'id';
-            readonly namespace: 'public';
-          };
-        },
-        {
-          readonly onCreate: { readonly id: 'cuid2'; readonly kind: 'generator' };
-          readonly ref: {
             readonly entry: 'connections';
             readonly field: 'id';
             readonly namespace: 'public';
@@ -2798,6 +3027,30 @@ type ContractBase = Omit<
           readonly ref: {
             readonly entry: 'sessions';
             readonly field: 'updatedAt';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'cuid2'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'squad';
+            readonly field: 'id';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'cuid2'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'squad_members';
+            readonly field: 'id';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'cuid2'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'squad_requests';
+            readonly field: 'id';
             readonly namespace: 'public';
           };
         },

@@ -2,27 +2,14 @@ import { NextResponse, NextRequest } from "next/server";
 import { authVerify } from "@/lib/auth/verify";
 import { db } from "@/prisma/db";
 import { or } from "@prisma/orm-postgres/orm-client";
-import { dbConnectionStates } from "../search/route";
-
-export interface GetFriendsReturnSttate {
-    success: boolean;
-    data: null | friendDataStructure[];
-}
-
-export interface friendDataStructure {
-    userId: string;
-    username: string;
-    name: string;
-    avatar: string;
-    world: string;
-    path: string;
-}
-
+import { dbConnectionStates } from "@/lib/types/friendsTypes";
+import { GetFriendsReturnState } from "@/lib/types/friendsTypes";
+import { friendDataStructure } from "@/lib/types/friendsTypes";
 export async function GET(req: NextRequest) {
     try {
         const verification = await authVerify({ req });
         if (!verification.success || !verification.data?.userId) {
-            return NextResponse.json<GetFriendsReturnSttate>(
+            return NextResponse.json<GetFriendsReturnState>(
                 { success: false, data: null },
                 { status: 401 },
             );
@@ -62,13 +49,13 @@ export async function GET(req: NextRequest) {
             }
         }
 
-        return NextResponse.json<GetFriendsReturnSttate>(
+        return NextResponse.json<GetFriendsReturnState>(
             { success: true, data },
             { status: 200 },
         );
     } catch (err) {
         console.error("Error fetching connections:", err);
-        return NextResponse.json<GetFriendsReturnSttate>(
+        return NextResponse.json<GetFriendsReturnState>(
             { success: false, data: null },
             { status: 500 },
         );
